@@ -1,16 +1,14 @@
 import { useState } from 'react';
 import { VideoCard } from './MoonEgg.jsx';
+import { isChristmas } from './christmas.js';
+
+export { isChristmas };
 
 // Easter egg: 1 to 26 December (visitor's local date) the homepage gets snow,
 // fairy lights on the hero and a present on room cards. The tree next to the
 // moon plays a Christmas song in the same card the moon uses.
 // ?christmas in the URL forces it on, for previewing in other months.
 const SONG = 'yqxIiwa_GYw'; // Sleigh Ride (Indian Christmas Remix), Vindaloo Singh
-
-export function isChristmas(d = new Date()) {
-  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('christmas')) return true;
-  return d.getMonth() === 11 && d.getDate() <= 26;
-}
 
 // Deterministic spread so the snow looks the same every render.
 function Flakes({ n, maxSize, dur }) {
