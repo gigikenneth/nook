@@ -783,7 +783,7 @@ html[data-theme="dark"] .chat-msg.mine .who { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .friday-bubble { animation: none; } }
 @media (max-width: 560px) { .friday-bubble { right: 16px; bottom: 16px; } }
 
-/* Christmas easter egg (1 to 26 December, or ?christmas): snow, fairy lights on
+/* Christmas easter egg (1 to 30 December, or ?christmas): snow, fairy lights on
    the hero, a present on room cards, and a tree next to the moon that plays a song. */
 .brand .xmas-tree { position: absolute; bottom: 20px; right: 76px; z-index: 2; }
 .xmas-tree { position: relative; flex: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
