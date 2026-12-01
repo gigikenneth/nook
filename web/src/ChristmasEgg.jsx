@@ -28,9 +28,27 @@ function Flakes({ n, maxSize, dur }) {
 }
 
 // A sagging wire with bulbs hung along it, in Nook's accent colours.
+// w/h is the viewBox, top/depth/swoops shape the sag.
 const BULBS = ['var(--pink)', 'var(--orange)', 'var(--purple)', 'var(--gold)', '#f6a8d6'];
-const sag = (x) => 8 + 22 * Math.abs(Math.sin((x / 600) * Math.PI * 3));
-const WIRE = 'M0 8' + Array.from({ length: 61 }, (_, i) => ` L${i * 10} ${sag(i * 10).toFixed(1)}`).join('');
+function Garland({ w, h, top, depth, swoops, bulbs, r = 4 }) {
+  const sag = (x) => top + depth * Math.abs(Math.sin((x / w) * Math.PI * swoops));
+  const wire = `M0 ${top}` + Array.from({ length: w / 10 + 1 }, (_, i) => ` L${i * 10} ${sag(i * 10).toFixed(1)}`).join('');
+  const gap = w / bulbs;
+  return (
+    <svg className="xmas-garland" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
+      <path className="wire" d={wire} />
+      {Array.from({ length: bulbs }, (_, i) => {
+        const x = gap / 2 + i * gap, y = sag(x) + 2;
+        return (
+          <g key={i} className="bulb" style={{ animationDelay: `${(i % 5) * 0.45}s` }}>
+            <rect x={x - 2} y={y - 2} width="4" height="4" className="cap" />
+            <ellipse cx={x} cy={y + r + 2} rx={r} ry={r * 1.5} fill={BULBS[i % BULBS.length]} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 // Everything that goes inside the hero slab: drift on top, lights, falling snow.
 export function HeroDecor() {
@@ -39,19 +57,19 @@ export function HeroDecor() {
       <svg className="xmas-drift" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0H600V10C570 22 548 8 520 14C490 21 470 6 438 13C404 21 386 9 352 15C318 21 300 7 268 12C232 18 214 6 180 14C146 22 128 9 96 15C64 21 40 8 0 16Z" />
       </svg>
-      <svg className="xmas-garland" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true">
-        <path className="wire" d={WIRE} />
-        {Array.from({ length: 24 }, (_, i) => {
-          const x = 12 + i * 25, y = sag(x) + 2;
-          return (
-            <g key={i} className="bulb" style={{ animationDelay: `${(i % 5) * 0.45}s` }}>
-              <rect x={x - 2} y={y - 2} width="4" height="4" className="cap" />
-              <ellipse cx={x} cy={y + 7} rx="4" ry="6" fill={BULBS[i % BULBS.length]} />
-            </g>
-          );
-        })}
-      </svg>
+      <Garland w={600} h={64} top={8} depth={22} swoops={3} bulbs={24} />
       <div className="xmas-snow" aria-hidden="true"><Flakes n={34} maxSize={5} dur={7} /></div>
+    </>
+  );
+}
+
+// In a session: lights across the phase banner, plus snow in greet and regroup.
+// No snow during focus, so nothing moves at the edge of your eye while heads down.
+export function BannerDecor({ phase }) {
+  return (
+    <>
+      <Garland w={900} h={40} top={4} depth={12} swoops={4} bulbs={30} r={3.5} />
+      {phase !== 'focus' && <div className="xmas-snow" aria-hidden="true"><Flakes n={30} maxSize={5} dur={5} /></div>}
     </>
   );
 }
