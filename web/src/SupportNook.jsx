@@ -5,6 +5,7 @@ import { useState } from 'react';
 // Empty = the Thanks section is hidden.
 const SUPPORTERS = [
   'Jowanna Daley', 'Jeff', 'Patricia', 'Lex Roman', 'Alison Coward', 'Ineke',
+  'Magdalena',
 ];
 
 // Three low-key ways to support Nook, opened from a footer link. No tiers, no
