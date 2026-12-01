@@ -10,6 +10,6 @@ assert.equal(avatarOf(null, 'Gigi'), avatarOf(undefined, 'Gigi'), 'same seed, sa
 const s = avatarOf(null, 'some-device-id');
 assert.ok(s >= 0 && s < AVATAR_COUNT, 'stand-in is in range');
 assert.ok(avatarOf(null, '') >= 0, 'empty seed still works');
-assert.ok(isChristmas(new Date(2026, 11, 1)) && isChristmas(new Date(2026, 11, 26)), 'December 1 to 26 is Christmas');
-assert.ok(!isChristmas(new Date(2026, 11, 27)) && !isChristmas(new Date(2026, 10, 30)), 'outside it is not');
+assert.ok(isChristmas(new Date(2026, 11, 1)) && isChristmas(new Date(2026, 11, 30)), 'December 1 to 30 is Christmas');
+assert.ok(!isChristmas(new Date(2026, 11, 31)) && !isChristmas(new Date(2026, 10, 30)), 'outside it is not');
 console.log('avatar: ok');

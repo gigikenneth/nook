@@ -7,7 +7,7 @@ DiceBear: https://www.dicebear.com (MIT)
 
 0.svg to 23.svg are seeds nook-1 to nook-24.
 
-christmas/0.png to christmas/23.png (shown 1 to 26 December) are Fluent Emoji by
+christmas/0.png to christmas/23.png (shown 1 to 30 December) are Fluent Emoji by
 Microsoft, 3D style, placed on each slot's background colour.
 Source: https://github.com/microsoft/fluentui-emoji
 License: MIT, Copyright (c) Microsoft Corporation. Full text in christmas/LICENSE.txt.

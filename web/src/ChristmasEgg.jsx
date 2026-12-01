@@ -4,7 +4,7 @@ import { isChristmas } from './christmas.js';
 
 export { isChristmas };
 
-// Easter egg: 1 to 26 December (visitor's local date) the homepage gets snow,
+// Easter egg: 1 to 30 December (visitor's local date) the homepage gets snow,
 // fairy lights on the hero and a present on room cards. The tree next to the
 // moon plays a Christmas song in the same card the moon uses.
 // ?christmas in the URL forces it on, for previewing in other months.

@@ -4,7 +4,7 @@ import { isChristmas } from './christmas.js';
 // public/avatars/0..23.svg. See public/avatars/ATTRIBUTION.txt.
 // In December each slot shows a Christmas version instead (public/avatars/christmas/,
 // Fluent Emoji, MIT): same index, so picks and the server don't change, and
-// everyone's usual avatar comes back after the 26th.
+// everyone's usual avatar comes back after the 30th.
 export const AVATAR_COUNT = 24;
 
 const hash = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
