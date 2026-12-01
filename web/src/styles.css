@@ -256,7 +256,9 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 .banner {
   display: flex; justify-content: space-between; align-items: center; gap: 20px;
-  padding: 22px 26px; border-radius: var(--r-lg); background: var(--pink); color: var(--on-accent);
+  /* Sides and bottom at least the corner radius, so the timer's "at 11:53 AM"
+     line never sits inside the rounded corner. */
+  padding: 22px 30px 28px; border-radius: var(--r-lg); background: var(--pink); color: var(--on-accent);
 }
 .banner h2 { font-size: 30px; }
 .banner p { margin: 5px 0 0; color: rgba(23, 23, 23, 0.7); font-weight: 500; }
@@ -691,7 +693,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
      keeps the faces and the timer on the first screen. */
   .room-actions { width: 100%; gap: 6px; }
   .room-actions button { flex: 0 0 auto; padding: 8px 11px; font-size: 13px; }
-  .banner { padding: 18px 20px; }
+  .banner { padding: 18px 22px 24px; border-radius: var(--r-md); }
   .banner h2 { font-size: 24px; }
   .timer-clock { font-size: 34px; }
   .card, .panel { padding: 20px; }
