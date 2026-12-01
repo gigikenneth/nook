@@ -780,3 +780,50 @@ html[data-theme="dark"] .chat-msg.mine .who { color: var(--muted); }
 @keyframes friday-bubble-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .friday-bubble { animation: none; } }
 @media (max-width: 560px) { .friday-bubble { right: 16px; bottom: 16px; } }
+
+/* Christmas easter egg (1 to 26 December, or ?christmas): snow, fairy lights on
+   the hero, a present on room cards, and a tree next to the moon that plays a song. */
+.brand .xmas-tree { position: absolute; bottom: 20px; right: 76px; z-index: 2; }
+.xmas-tree { position: relative; flex: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.xmas-tree img { display: block; transition: transform .25s var(--spring); }
+.xmas-tree:hover img, .xmas-tree:focus-visible img { transform: rotate(-8deg) scale(1.08); }
+.xmas-tree::after { /* twinkling star on top */
+  content: ''; position: absolute; top: -2px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 10px 3px var(--pink); animation: xmas-twinkle 1.8s ease-in-out infinite;
+}
+/* Lights hang where the top buttons sit, so drop those below the wire. */
+.brand.xmas { padding-top: 76px; }
+.brand.xmas .help-btn, .brand.xmas .beta-tag { top: 48px; }
+.brand.xmas .theme-toggle { top: 46px !important; } /* ThemeToggle positions itself inline */
+.xmas-drift, .xmas-garland { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 2; }
+.xmas-drift { top: -1px; height: 26px; }
+.xmas-drift path { fill: #fff; }
+html[data-theme="dark"] .xmas-drift path { fill: var(--ink); }
+.xmas-garland { height: 64px; overflow: visible; }
+.xmas-garland .wire { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 1.5; }
+.xmas-garland .cap { fill: rgba(255, 255, 255, .5); }
+.xmas-garland .bulb { animation: xmas-twinkle 2.4s ease-in-out infinite; }
+@keyframes xmas-twinkle { 50% { opacity: .35; } }
+.xmas-snow, .xmas-page-snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.home > .xmas-page-snow { position: fixed; z-index: 0; }
+.xmas-snow .flake, .xmas-page-snow .flake {
+  position: absolute; top: -10px; border-radius: 50%; background: #fff; opacity: .85; animation: xmas-fall 7s linear infinite;
+}
+html[data-theme="dark"] .xmas-snow .flake { background: var(--ink); }
+.xmas-page-snow .flake { background: var(--gold); opacity: .18; animation-name: xmas-fall-long; }
+@keyframes xmas-fall { to { transform: translate(var(--drift-x, 20px), 520px); } }
+@keyframes xmas-fall-long { to { transform: translate(var(--drift-x, 20px), 110vh); } }
+.room-row { position: relative; }
+.xmas-gift { position: absolute; top: -12px; right: 14px; pointer-events: none; }
+/* In a session: lights on the phase banner, snow in greet/regroup only (see BannerDecor). */
+.banner.xmas { position: relative; overflow: hidden; padding-top: 40px; }
+.banner.xmas > :not(.xmas-garland):not(.xmas-snow) { position: relative; z-index: 3; }
+.banner .xmas-garland { height: 40px; }
+.banner .xmas-garland .wire { stroke: rgba(16, 18, 78, .35); }
+.banner .xmas-garland .cap { fill: rgba(16, 18, 78, .35); }
+.banner-focus .xmas-garland .wire { stroke: rgba(255, 255, 255, .35); }
+.banner-focus .xmas-garland .cap { fill: rgba(255, 255, 255, .5); }
+.banner-focus .xmas-garland .bulb { animation-duration: 6s; } /* slower while heads down */
+.banner .xmas-snow .flake { background: #10124e; opacity: .28; } /* white disappears on mint and lime */
+@media (prefers-reduced-motion: reduce) { .xmas-snow, .xmas-page-snow { display: none; } .xmas-tree::after, .xmas-garland .bulb { animation: none; } }
+@media (max-width: 560px) { .brand.xmas { padding-top: 70px; padding-bottom: 72px; } .brand.xmas .help-btn, .brand.xmas .beta-tag { top: 46px; } }

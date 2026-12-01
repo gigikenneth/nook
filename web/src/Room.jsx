@@ -8,6 +8,7 @@ import { PrivacyNotice } from './PrivacyNotice.jsx';
 import { SupportNook } from './SupportNook.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { MoonEgg } from './MoonEgg.jsx';
+import { isChristmas, ChristmasTree, BannerDecor } from './ChristmasEgg.jsx';
 import { JitsiStage } from './JitsiStage.jsx';
 import { Moon, ChatDoodle, Avatar } from './graphics.jsx';
 import { AVATAR_COUNT, avatarOf } from './avatar';
@@ -623,7 +624,7 @@ export default function Room({ roomId, name, todos, focusMin, regroupMin, isPubl
       )}
       <header className="room-head">
         <div className="room-id">
-          <MoonEgg size={26} /><span>Nook</span>
+          {isChristmas() && <ChristmasTree size={26} />}<MoonEgg size={26} /><span>Nook</span>
           <span className="dot">·</span><span className="count">{count}/4 here</span>
           {isPublic ? <span className="badge badge-greet">open</span> : <span className="badge">invite only</span>}
           {locked && <span className="badge badge-locked">🔒 closed</span>}
@@ -763,8 +764,10 @@ function PhaseBanner({ phase, endsAt, regroupMin }) {
     focus: { t: 'Heads down', s: 'Cameras off. Just you, your list, and the clock.' },
     regroup: { t: 'Regroup', s: regroupMin > 0 ? 'How did it go? Turn your camera on to chat.' : 'Wrapping up.' },
   }[phase];
+  const xmas = isChristmas();
   return (
-    <div className={`banner banner-${phase}`}>
+    <div className={`banner banner-${phase}${xmas ? ' xmas' : ''}`}>
+      {xmas && <BannerDecor phase={phase} />}
       <div><h2>{copy.t}</h2><p>{copy.s}</p></div>
       {phase !== 'greet' && <Timer endsAt={endsAt} label={phase === 'focus' ? 'focus ends in' : 'regroup ends in'} />}
     </div>

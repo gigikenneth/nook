@@ -14,3 +14,5 @@ Files used:
   1fab4.svg  potted plant
   1f4ac.svg  speech balloon (empty chat)
   2600.svg   sun (homepage moon easter egg)
+  1f384.svg  christmas tree (December easter egg)
+  1f381.svg  wrapped present (December easter egg)

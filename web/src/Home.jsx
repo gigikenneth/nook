@@ -7,6 +7,7 @@ import { SupportNook } from './SupportNook.jsx';
 import { Moon, Sparkles, CamBadge, CamPrefPicker, Avatar } from './graphics.jsx';
 import { AVATAR_COUNT } from './avatar';
 import { MoonEgg } from './MoonEgg.jsx';
+import { isChristmas, HeroDecor, PageSnow, ChristmasTree } from './ChristmasEgg.jsx';
 import { HelpModal } from './HelpModal.jsx';
 import { ThemeToggle } from './ThemeToggle.jsx';
 import { loadPrefs } from './device';
@@ -201,8 +202,10 @@ export default function Home({ pendingRoom, onEnter, embedded = false, initialNa
     );
   }
 
+  const xmas = isChristmas();
   const wide = (
     <main className={`home wide${embedded ? ' embedded' : ''}`}>
+      {xmas && !embedded && <PageSnow />}
       {helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
       {embedded && <button className="overlay-close" onClick={onClose} aria-label="Close">×</button>}
       <Sparkles />
@@ -220,11 +223,13 @@ export default function Home({ pendingRoom, onEnter, embedded = false, initialNa
           seeing who's coworking and who's around. */}
       {!embedded && (
         <>
-          <header className="brand">
+          <header className={`brand${xmas ? ' xmas' : ''}`}>
+            {xmas && <HeroDecor />}
             <h1>Nook</h1><span className="beta-tag">beta</span>
             <ThemeToggle className="on-hero" />
             <button className="help-btn" onClick={() => setHelpOpen(true)} aria-label="How Nook works and what's new">? How it works</button>
             <p className="tagline">Your focus crew for the next 50 minutes. Show up, say what you're working on, and get it done alongside a few other people.</p>
+            {xmas && <ChristmasTree size={40} />}
             <MoonEgg size={40} />
           </header>
 
@@ -269,6 +274,7 @@ export default function Home({ pendingRoom, onEnter, embedded = false, initialNa
               const full = r.count >= 4;
               return (
                 <li key={r.roomId} className="room-row">
+                  {xmas && <img className="xmas-gift" src="/twemoji/1f381.svg" width="26" height="26" alt="" />}
                   <div className="room-left">
                     <div className="room-avatars">
                       {r.occupants.slice(0, 4).map((o, i) => (
